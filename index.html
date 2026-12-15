@@ -230,8 +230,10 @@ function phys(h,hold){
   const sx=1500*(clamp(ptr.x,-xb,xb)-(p.x+rw.x))-45*(vel.x-w.z*rw.y),sy=1500*(clamp(ptr.y,-10,10)-(p.y+rw.y))-45*(vel.y+w.z*rw.x);
   fx=sx;fy=sy-G;tz=rw.x*sy-rw.y*sx}
  vel.x+=fx*h;vel.y+=fy*h;vel.z=0;p.x+=vel.x*h;p.y+=vel.y*h;p.z=0;
+ if(!hold){
  const ex=Math.abs(1-2*(q.y*q.y+q.z*q.z))*W/4+Math.abs(2*(q.x*q.y-q.z*q.w))*H/4+Math.abs(2*(q.x*q.z+q.y*q.w))*D/4,lim=Math.max(0,xb-ex);
  if(p.x>lim){p.x=lim;if(vel.x>0)vel.x*=-.5}else if(p.x<-lim){p.x=-lim;if(vel.x<0)vel.x*=-.5}
+ }
  qi.copy(q).invert();
  if(hold){tv.set(0,0,1).applyQuaternion(qi);const Iz=I3.x*tv.x*tv.x+I3.y*tv.y*tv.y+I3.z*tv.z*tv.z;w.z=(w.z+tz/Iz*h)*(1-.4*h);w.x=0;w.y=0}
  else{wb.copy(w).applyQuaternion(qi);
